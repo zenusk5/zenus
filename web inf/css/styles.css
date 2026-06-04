@@ -1,0 +1,887 @@
+/* ==========================================================================
+   1. VARIABLES & BASE STYLES
+   ========================================================================== */
+:root {
+  --bg-body: #eef2f7;
+  --bg-card: #ffffff;
+  --bg-profile: linear-gradient(135deg, #0f172a, #1e293b);
+  --bg-card-img: #ffffff;
+  --text-main: #0f172a;
+  --text-card: #1e293b;
+  --text-muted: #64748b;
+  --text-profile: #ffffff;
+  --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.08);
+  
+  --tab-bg: #ffffff;
+  --tab-text: #334155;
+  --tab-border: #e2e8f0;
+  --tab-active-bg: #2563eb;
+  --tab-active-text: #ffffff;
+  --tab-active-shadow: rgba(37, 99, 235, 0.2);
+
+  --search-bg: #ffffff;
+  --search-border: #cbd5e1;
+  --toast-bg: #0f172a;
+  --toast-text: #ffffff;
+
+  --glow-color: rgba(37, 99, 235, 0.3);
+  
+  --chat-box-bg: #ffffff;
+  --chat-box-text: #0f172a;
+  --chat-header-bg: #1e293b;
+  --chat-bubble-user: #2563eb;
+  --chat-bubble-bot: #f1f5f9;
+
+  /* Biến màu sắc riêng cho Sidebar */
+  --bg-sidebar: #1e293b;
+  --text-sidebar: #ffffff;
+  --bg-sidebar-box: #0f172a;
+}
+
+.dark-mode {
+  --bg-body: #0f172a;
+  --bg-card: #1e293b;
+  --bg-profile: linear-gradient(135deg, #020617, #0f172a);
+  --bg-card-img: #f8fafc;
+  --text-main: #f8fafc;
+  --text-card: #f1f5f9;
+  --text-muted: #94a3b8;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+  --tab-bg: #1e293b;
+  --tab-text: #cbd5e1;
+  --tab-border: #334155;
+  --tab-active-bg: #3b82f6;
+  --tab-active-text: #ffffff;
+  --tab-active-shadow: rgba(59, 130, 246, 0.4);
+
+  --search-bg: #1e293b;
+  --search-border: #475569;
+  --toast-bg: #f8fafc;
+  --toast-text: #0f172a;
+
+  --glow-color: rgba(59, 130, 246, 0.6);
+  
+  --chat-box-bg: #1e293b;
+  --chat-box-text: #f8fafc;
+  --chat-header-bg: #020617;
+  --chat-bubble-user: #3b82f6;
+  --chat-bubble-bot: #334155;
+
+  --bg-sidebar: #020617;
+  --text-sidebar: #f8fafc;
+  --bg-sidebar-box: #0f172a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: var(--bg-body);
+  color: var(--text-main);
+  padding: 20px;
+  animation: fadeIn 0.6s ease-out;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   2. HỆ THỐNG BỐ CỤC PHÂN CHIA SIDEBAR (APP LAYOUT)
+   ========================================================================== */
+.app-layout {
+  display: flex;
+  gap: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.sidebar {
+  width: 300px;
+  background: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  padding: 25px;
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 20px;
+  transition: all 0.3s ease;
+}
+
+.sidebar-brand h2 {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-box {
+  background: var(--bg-sidebar-box);
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Tính năng 1: Ví số dư tiền */
+.wallet-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+.wallet-header strong { color: #f59e0b; }
+.wallet-balance {
+  font-size: 24px;
+  font-weight: 800;
+  color: #22c55e;
+  text-align: center;
+  margin-bottom: 12px;
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+}
+.sidebar-deposit-btn {
+  width: 100%;
+  padding: 10px;
+  background: #22c55e;
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* Tính năng 2: Menu lối tắt */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.menu-item {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.menu-item:hover, .menu-item.active {
+  background: #ea580c;
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Tính năng 3: Bản tin hệ thống */
+.sidebar-box h4 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #f59e0b;
+}
+.news-content {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #cbd5e1;
+  background: rgba(255,255,255,0.05);
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 3px solid #ea580c;
+}
+
+/* Tính năng 4: Kết nối xã hội Admin */
+.admin-social-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.social-link {
+  text-decoration: none;
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  transition: opacity 0.2s;
+}
+.social-link.zalo { background: #0068ff; }
+.social-link.telegram { background: #229ed9; }
+.social-link:hover { opacity: 0.9; }
+
+/* BẢNG ĐIỀU KHIỂN CHÍNH */
+.dashboard-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   3. PRELOADER & PROFILE
+   ========================================================================== */
+#app-preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-body);
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+#app-preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-spinner {
+  width: 55px;
+  height: 55px;
+  border: 5px solid var(--search-border);
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loader-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.profile {
+  background: var(--bg-profile);
+  color: var(--text-profile);
+  border-radius: 24px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+}
+
+.greeting-tag {
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.info h1 {
+  font-size: 36px;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 16px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.phone-btn { background: #22c55e; color: #ffffff; }
+.dark-btn { background: #2563eb; color: #ffffff; }
+.share-btn { background: #f59e0b; color: #ffffff; }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* ==========================================================================
+   4. ANALYTICS & HỘP THÀNH VIÊN ĐĂNG NHẬP / ĐĂNG KÝ
+   ========================================================================== */
+.analytics-box {
+  background: var(--bg-card);
+  padding: 16px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
+  border-left: 5px solid #2563eb;
+  transition: background-color 0.3s ease;
+}
+
+.analytics-box strong {
+  color: #2563eb;
+  font-size: 18px;
+  margin: 0 4px;
+}
+
+.auth-box {
+  background: var(--bg-card);
+  padding: 30px;
+  border-radius: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  border-left: 5px solid #ea580c;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--tab-border);
+  padding-bottom: 10px;
+}
+
+.auth-tab-btn {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.auth-tab-btn:hover {
+  color: #ea580c;
+  background: rgba(234, 88, 12, 0.05);
+}
+
+.auth-tab-btn.active {
+  background: #ea580c;
+  color: #ffffff;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.input-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  border-radius: 12px;
+  background: var(--search-bg);
+  color: var(--text-main);
+  border: 1px solid var(--search-border);
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.input-group input:focus {
+  border-color: #ea580c;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.15);
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  background: #ea580c;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   5. SEARCH CONTAINER & FILTER TABS
+   ========================================================================== */
+.search-container {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 15px;
+  border-radius: 16px;
+  background: var(--search-bg);
+  color: var(--text-main);
+  border: 1px solid var(--search-border);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+#search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.15);
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  padding: 4px;
+}
+
+.tab-btn {
+  background: var(--tab-bg);
+  color: var(--tab-text);
+  border: 1px solid var(--tab-border);
+  padding: 12px 24px;
+  border-radius: 20px; 
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--tab-active-bg);
+  color: var(--tab-active-bg);
+  transform: translateY(-1px);
+}
+
+.tab-btn.active {
+  background: var(--tab-active-bg);
+  color: var(--tab-active-text);
+  border-color: var(--tab-active-bg);
+  box-shadow: 0 4px 12px var(--tab-active-shadow);
+}
+
+/* ==========================================================================
+   6. GALLERY & CARDS
+   ========================================================================== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: var(--bg-card);
+  color: var(--text-card);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 2px solid transparent; 
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--tab-active-bg);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12), 0 0 15px var(--glow-color);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  padding: 20px;
+  background: var(--bg-card-img);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.caption {
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.card-title-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title-wrap h3 {
+  font-size: 18px;
+}
+
+.click-badge {
+  font-size: 11px;
+  background: rgba(234, 88, 12, 0.12);
+  color: #ea580c;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.dark-mode .click-badge {
+  background: rgba(249, 115, 22, 0.2);
+  color: #ff7849;
+}
+
+/* ==========================================================================
+   7. TESTIMONIALS & POPUP & BACK TO TOP
+   ========================================================================== */
+.testimonials {
+  background: var(--bg-card);
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.3s ease;
+}
+
+.section-title {
+  font-size: 22px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.testimonial-slider {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.testimonial-item {
+  background: var(--bg-body);
+  padding: 20px;
+  border-radius: 16px;
+  border-left: 4px solid #2563eb;
+  transition: background-color 0.3s ease;
+}
+
+.review-text {
+  font-style: italic;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.review-author {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+#popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+#popup img {
+  max-width: 85%;
+  max-height: 80vh;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 15px;
+}
+
+#back-to-top {
+  position: fixed;
+  bottom: 90px;
+  right: 25px;
+  background: #2563eb;
+  color: #ffffff;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 18px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  display: none; 
+  transition: all 0.2s ease;
+}
+
+#back-to-top:hover {
+  background: #1d4ed8;
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   8. CHAT WIDGET
+   ========================================================================== */
+#chat-widget-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+#chat-badge-btn {
+  background: #ea580c;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#chat-badge-btn:hover {
+  background: #d94e06;
+  transform: scale(1.05);
+}
+
+#chat-window-box {
+  display: none;
+  width: 340px;
+  height: 420px;
+  background: var(--chat-box-bg);
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--tab-border);
+  animation: chatOpen 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes chatOpen {
+  from { transform: translateY(30px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.chat-window-header {
+  background: var(--chat-header-bg);
+  color: #ffffff;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-avatar-dot {
+  width: 9px;
+  height: 9px;
+  background: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.chat-window-header h4 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chat-close-btn {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 4px;
+  font-size: 16px;
+}
+
+.chat-window-body {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-body);
+  transition: background-color 0.3s ease;
+}
+
+.msg-bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.msg-bubble.bot {
+  background: var(--chat-bubble-bot);
+  color: var(--chat-box-text);
+  align-self: flex-start;
+  border-top-left-radius: 4px;
+}
+
+.msg-bubble.user {
+  background: var(--chat-bubble-user);
+  color: #ffffff;
+  align-self: flex-end;
+  border-top-right-radius: 4px;
+}
+
+.chat-window-footer {
+  padding: 10px 15px;
+  background: var(--chat-box-bg);
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid var(--tab-border);
+}
+
+#chat-msg-input {
+  flex: 1;
+  border: 1px solid var(--tab-border);
+  background: var(--search-bg);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  outline: none;
+}
+
+#chat-send-btn {
+  background: #2563eb;
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+/* TOAST CONTAINER */
+#toast-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  animation: slideIn 0.3s ease forwards, fadeOut 0.3s ease 2.2s forwards;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.9); opacity: 0; }
+}
+
+/* ==========================================================================
+   10. HỆ THỐNG THÍCH ỨNG DI ĐỘNG (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  body { padding: 15px; }
+  .profile { flex-direction: column; text-align: center; padding: 25px; }
+  .top-actions, .filter-tabs { justify-content: center; }
+  .info h1 { font-size: 28px; }
+  #back-to-top { right: 20px; bottom: 85px; width: 40px; height: 40px; font-size: 16px; }
+  #chat-widget-container { right: 15px; bottom: 15px; }
+  #chat-window-box { width: 90vw; height: 75vh; }
+  #toast-container { right: 50%; transform: translateX(50%); bottom: 20px; width: 90%; text-align: center; }
+}

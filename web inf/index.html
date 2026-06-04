@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenus Dashboard - Cổng Dịch Vụ Mạng Xã Hội & Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div id="app-preloader">
+        <div class="loader-spinner"></div>
+        <p class="loader-text">Zenus Dashboard đang tải dữ liệu...</p>
+    </div>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>⚡ Zenus Menu</h2>
+            </div>
+
+            <div class="sidebar-box wallet-box">
+                <div class="wallet-header">
+                    <span>💳 Ví thành viên:</span>
+                    <strong id="user-display-name">Khách</strong>
+                </div>
+                <div class="wallet-balance">
+                    <span id="wallet-balance">0đ</span>
+                </div>
+                <button type="button" class="sidebar-deposit-btn" onclick="showToast('💳 Vui lòng liên hệ Admin qua hộp chat để nạp tiền vào ví!')">💰 Nạp Tiền Ngay</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#gallery-section" class="menu-item active" onclick="showToast('🏠 Bạn đang ở Trang Chủ Dịch Vụ')">🏠 Trang chủ dịch vụ</a>
+                <a href="#auth-box" class="menu-item" onclick="showToast('🔐 Cuộn nhanh tới khu vực Tài khoản')">📋 Lịch sử giao dịch</a>
+                <a href="#gallery-section" class="menu-item" onclick="showToast('📊 Bảng giá đang áp dụng chiết khấu tự động')">💎 Bảng giá ưu đãi</a>
+                <a href="#gallery-section" class="menu-item" onclick="showToast('💡 Bấm vào hình ảnh logo để phóng to quét mã')">💡 Hướng dẫn quét mã</a>
+            </nav>
+
+            <div class="sidebar-box system-news">
+                <h4>📢 Thông báo mới nhất</h4>
+                <div class="news-content">
+                    <p class="news-text">🔥 Giảm ngay 10% cho tất cả các gói nạp game Riot (TFT, LOL, Valorant)!</p>
+                </div>
+            </div>
+
+            <div class="sidebar-box admin-links">
+                <h4>🤝 Kết nối với chúng tôi</h4>
+                <div class="admin-social-grid">
+                    <a href="https://zalo.me" target="_blank" class="social-link zalo">💬 Zalo Admin</a>
+                    <a href="https://telegram.org" target="_blank" class="social-link telegram">✈️ Telegram</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="dashboard-container">
+            
+            <header class="profile">
+                <img src="images/anh5.png" class="avatar" alt="Zenus Avatar" loading="eager">
+                <div class="info">
+                    <p id="dynamic-greeting" class="greeting-tag">👋 Xin chào!</p>
+                    <h1>Zenus</h1>
+                    <p class="subtitle">Social Media & Game Services</p>
+                    <p class="phone-text">📞 <span id="phone-number">0373874352</span></p>
+                    
+                    <div class="top-actions">
+                        <button type="button" class="phone-btn" onclick="copyPhone()">📋 Copy SĐT</button>
+                        <button type="button" class="dark-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+                        <button type="button" class="share-btn" onclick="sharePage(event)">🔗 Chia sẻ</button>
+                        <div class="status">
+                            <span class="dot"></span>Online
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="analytics-box" aria-label="Bảng thống kê tương tác">
+                <div class="stat-item">
+                    📊 Tổng lượt tương tác trên hệ thống: <strong id="total-clicks">0</strong> click
+                </div>
+            </section>
+
+            <section class="auth-box" id="auth-box">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab-btn active" onclick="switchAuthTab('login')">🔑 Đăng Nhập</button>
+                    <button type="button" class="auth-tab-btn" onclick="switchAuthTab('register')">🔐 Đăng Ký</button>
+                </div>
+
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label for="login-username">👤 Tên tài khoản</label>
+                        <input type="text" id="login-username" placeholder="Nhập tên tài khoản..." required autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">🔑 Mật khẩu</label>
+                        <input type="password" id="login-password" placeholder="Nhập mật khẩu..." required>
+                    </div>
+                    <button type="submit" class="auth-submit-btn">🚀 Tiến Hành Đăng Nhập</button>
+                </form>
+
+                <form id="register-form" onsubmit="handleRegister(event)" style="display: none;">
+                    <div class="input-group">
+                        <label for="reg-username">👤 Tên tài khoản mới</label>
+                        <input type="text" id="reg-username" placeholder="Tạo tên tài khoản mới..." required autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-password">🔑 Mật khẩu bảo mật</label>
+                        <input type="password" id="reg-password" placeholder="Tạo mật khẩu của bạn..." required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-contact">✉️ Email hoặc Số điện thoại</label>
+                        <input type="text" id="reg-contact" placeholder="Nhập email hoặc SĐT liên hệ..." required autocomplete="off">
+                    </div>
+                    <button type="submit" class="auth-submit-btn">✨ Đăng Ký Ngay</button>
+                </form>
+            </section>
+
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="🔍 Tìm nhanh dịch vụ (Ví dụ: WeChat, LOL, TFT...)" autocomplete="off">
+            </div>
+
+            <nav class="filter-tabs" aria-label="Bộ lọc dịch vụ">
+                <button type="button" class="tab-btn active" onclick="filterCategory('social', event)">
+                    <span class="tab-icon">🌐</span> Mạng xã hội
+                </button>
+                <button type="button" class="tab-btn" onclick="filterCategory('game', event)">
+                    <span class="tab-icon">🎮</span> Dịch vụ Game
+                </button>
+            </nav>
+
+            <section class="gallery" id="gallery-section" aria-label="Danh sách dịch vụ">
+                
+                <article class="card" data-category="social" data-id="wechat">
+                    <img src="images/anh11.png" alt="WeChat" loading="lazy">
+                    <div class="caption">
+                        <div class="card-title-wrap">
+                            <h3>WeChat</h3>
+                            <span class="click-badge">🔥 0</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="social" data-id="qq">
+                    <img src="images/anh12.png" alt="QQ" loading="lazy">
+                    <div class="caption">
+                        <div class="card-title-wrap">
+                            <h3>QQ</h3>
+                            <span class="click-badge">🔥 0</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="game" data-id="tft">
+                    <img src="images/anh6.png" alt="TFT" loading="lazy">
+                    <div class="caption">
+                        <div class="card-title-wrap">
+                            <h3>TFT</h3>
+                            <span class="click-badge">🔥 0</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="game" data-id="wildrift">
+                    <img src="images/anh7.png" alt="WILDRIFT" loading="lazy">
+                    <div class="caption">
+                        <div class="card-title-wrap">
+                            <h3>WILDRIFT</h3>
+                            <span class="click-badge">🔥 0</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="game" data-id="lol">
+                    <img src="images/anh8.png" alt="LOL" loading="lazy">
+                    <div class="caption">
+                        <div class="card-title-wrap">
+                            <h3>LOL</h3>
+                            <span class="click-badge">🔥 0</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="game" data-id="valorant">
+                    <img src="images/anh9.png" alt="VALORANT" loading="lazy">
+                    <div class="caption">
+                        <div class="card-title-wrap">
+                            <h3>VALORANT</h3>
+                            <span class="click-badge">🔥 0</span>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="testimonials" aria-label="Đánh giá từ khách hàng">
+                <h2 class="section-title">💬 Khách hàng nói gì về Zenus</h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial-item">
+                        <p class="review-text">"Giao dịch siêu nhanh, dịch vụ game và mạng xã hội đều cực kỳ uy tín!"</p>
+                        <p class="review-author">⭐ Nguyễn Văn A - Đối tác Hệ Thống</p>
+                    </div>
+                    <div class="testimonial-item">
+                        <p class="review-text">"Hỗ trợ nhiệt tình, lỗi mã quét được xử lý ngay lập tức. Đáng 5 sao."</p>
+                        <p class="review-author">⭐ Trần Thị B - Khách hàng thân thiết</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="popup" onclick="closePopup()" role="dialog" aria-hidden="true">
+        <img id="popupImg" alt="Xem ảnh phóng to lớn hơn">
+    </div>
+
+    <div id="chat-widget-container">
+        <button type="button" id="chat-badge-btn" onclick="toggleChatWindow()">
+            <span class="chat-btn-icon">💬</span> Nhắn tin hỗ trợ
+        </button>
+        
+        <div id="chat-window-box">
+            <div class="chat-window-header">
+                <div class="chat-header-user">
+                    <span class="chat-avatar-dot"></span>
+                    <h4>Hỗ Trợ Trực Tuyến Zenus</h4>
+                </div>
+                <button type="button" class="chat-close-btn" onclick="toggleChatWindow()">✕</button>
+            </div>
+            <div class="chat-window-body" id="chat-messages-area">
+                <div class="msg-bubble bot">
+                    Xin chào! Bạn đang quan tâm đến dịch vụ Mạng xã hội hay Nạp game của Zenus ạ?
+                </div>
+            </div>
+            <div class="chat-window-footer">
+                <input type="text" id="chat-msg-input" placeholder="Nhập tin nhắn của bạn..." autocomplete="off" onkeydown="if(event.key==='Enter') sendChatMessage()">
+                <button type="button" id="chat-send-btn" onclick="sendChatMessage()">🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" id="back-to-top" onclick="scrollToTop()" aria-label="Cuộn lên đầu trang">🚀</button>
+
+    <div id="toast-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
